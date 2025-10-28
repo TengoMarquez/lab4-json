@@ -1,0 +1,58 @@
+{
+  "users": [
+    {
+      "firstName": "Alice",
+      "lastName": "Wang",
+      "email": "alice.wang@example.com",
+      "dateOfBirth": "1995-04-12",
+      "address": {
+        "street": "1 Sakura St",
+        "city": "Tokyo",
+        "state": "Tokyo",
+        "zipCode": "100-0001"
+      },
+      "preferences": {
+        "theme": "dark",
+        "language": "zh-CN",
+        "notifications": true,
+        "subscription": true
+      }
+    },
+    {
+      "firstName": "Bob",
+      "lastName": "Li",
+      "email": "bob.li@example.com",
+      "dateOfBirth": "1993-11-03",
+      "address": {
+        "street": "22 Nishi Ave",
+        "city": "Osaka",
+        "state": "Osaka",
+        "zipCode": "530-0001"
+      },
+      "preferences": {
+        "theme": "light",
+        "language": "en-US",
+        "notifications": false,
+        "subscription": false
+      }
+    },
+    {
+      "firstName": "Charlie",
+      "lastName": "Zhou",
+      "email": "charlie.zhou@example.com",
+      "dateOfBirth": "2000-06-21",
+      "address": {
+        "street": "88 Midori Rd",
+        "city": "Kyoto",
+        "state": "Kyoto",
+        "zipCode": "600-0000"
+      },
+      "preferences": {
+        "theme": "dark",
+        "language": "ja-JP",
+        "notifications": true,
+        "subscription": true
+      }
+    }
+  ]
+}

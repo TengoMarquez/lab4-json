@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <title>User Profiles (JSON)</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <style>
+    body { font-family: Arial, sans-serif; padding: 20px; }
+    .user { border: 1px solid #ddd; padding: 12px; margin: 8px 0; border-radius: 6px; }
+    .name { font-weight: bold; font-size: 1.05em; }
+    .small { color: #666; font-size: 0.9em; }
+  </style>
+</head>
+<body>
+  <h1>User Profiles</h1>
+  <div id="users">Loading...</div>
+
+  <script>
+    // Load JSON and display data (adapts to original JSON structure)
+    fetch('./userProfiles.json')
+      .then(resp => resp.json())
+      .then(data => {
+        const container = document.getElementById('users');
+        container.innerHTML = '';
+
+        // Key fix: Iterate with data.users (matches nested structure of original JSON)
+        data.users.forEach(u => {
+          const el = document.createElement('div');
+          el.className = 'user';
+          // Directly read address fields (assumes JSON includes complete address as required)
+          const address = `${u.address.street}, ${u.address.city}, ${u.address.state} ${u.address.zipCode}`;
+          el.innerHTML = `<div class="name">${u.firstName} ${u.lastName} <span class="small">&lt;${u.email}&gt;</span></div>
+                          <div class="small">Date of Birth: ${u.dateOfBirth}</div>
+                          <div>Address: ${address}</div>
+                          <div>Preferences: Theme: ${u.preferences.theme}, Language: ${u.preferences.language}, Notifications: ${u.preferences.notifications ? 'On' : 'Off'}, Subscription: ${u.preferences.subscription ? 'Subscribed' : 'Unsubscribed'}</div>`;
+          container.appendChild(el);
+        });
+      });
+  </script>
+</body>
+</html>
